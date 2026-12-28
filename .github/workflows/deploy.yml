@@ -10,10 +10,15 @@ permissions:
   contents: read
   deployments: write
 
+concurrency:
+  group: pages-529studio-site
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Build & Deploy
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
